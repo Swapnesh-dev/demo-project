@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "@/pages/Dashboard";
 import App from "@/App";
 import RoutesConfig from "./Routes.Config";
-import BookForm from "@/pages/AddBookPage";
+
 
 
 const RootRouter: React.FC = () => {
@@ -12,7 +12,7 @@ const RootRouter: React.FC = () => {
       <App>
         <Routes>
           <Route path={RoutesConfig.dashboard} element={<Dashboard />} />
-          <Route path={RoutesConfig.AddBook} element={<BookForm />} />
+          {/* <Route path={RoutesConfig.AddBook} element={<AddBook />} /> */}
           <Route path="*" element={<Dashboard />} />
         </Routes>
       </App>

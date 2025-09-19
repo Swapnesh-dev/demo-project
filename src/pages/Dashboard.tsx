@@ -1,24 +1,44 @@
-import { BookFilters } from '@/components/global/BookFilter'
-import { Button } from '@/components/ui/button'
-import RoutesConfig from '@/Routes/Routes.Config'
-import { useNavigate } from 'react-router-dom'
+import { useState } from "react";
 
+import { BooksList } from "@/components/BookComponrents/BookLIst";
+import { BookEditDialog } from "@/components/BookComponrents/EditBookDialog";
+import { BookAddDialog } from "@/components/BookComponrents/AddBook";
 
-const Dashboard = () => {
-    const navigate = useNavigate()
+export default function Home() {
+  const [editingBookId, setEditingBookId] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const [isAddingBook, setIsAddingBook] = useState(false);
+
+  const handleEditBook = (bookId: string) => {
+    setEditingBookId(bookId);
+  };
+
+  const handleEditSuccess = () => {
+    setRefreshKey((prev) => prev + 1); // trigger refresh after edit
+  };
+
   return (
     <div>
-      <BookFilters />
-      <div className="flex justify-end items-center">
-        <Button
-          onClick={() => navigate(RoutesConfig.AddBook)}
-          className="btn btn-primary"
-        >
-          Add Book
-        </Button>
-      </div>
+      <BookAddDialog
+        open={isAddingBook}
+        onOpenChange={setIsAddingBook}
+        onSuccess={() => setRefreshKey((prev) => prev + 1)}
+      />
+      
+
+      <BooksList
+        setIsAddingBook={() => setIsAddingBook(true)}
+        key={refreshKey}
+        onEditBook={handleEditBook}
+      />
+
+      <BookEditDialog
+        bookId={editingBookId}
+        open={!!editingBookId}
+        onOpenChange={(open) => !open && setEditingBookId(null)}
+        onSuccess={handleEditSuccess}
+      />
     </div>
   );
 }
-
-export default Dashboard

@@ -40,24 +40,31 @@ export default function BookTableSection({
   };
 
   return (
-    <div className="w-full overflow-x-auto">
-      <Table className="min-w-[900px] table-fixed w-full">
+    <div className="w-full min-w-0 max-h-[50vh] sm:max-h-[60vh] overflow-auto">
+
+      <Table className="w-full table-fixed min-w-full md:min-w-full lg:min-w-full sm:table-fixed">
         <TableHeader>
           <TableRow>
-            <TableHead className="w-[40%]">Title & Author</TableHead>
-            <TableHead>ISBN</TableHead>
-            <TableHead>Published</TableHead>
-            <TableHead>Availability</TableHead>
-            <TableHead>Genres</TableHead>
-            <TableHead className="text-right">Price</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
+            <TableHead className="w-2/5 min-w-[160px]">
+              Title &amp; Author
+            </TableHead>
+            <TableHead className="w-1/6 min-w-[90px]">Published</TableHead>
+            <TableHead className="w-1/6 min-w-[110px]">Availability</TableHead>
+            <TableHead className="w-1/6 min-w-[110px]">Genres</TableHead>
+            <TableHead className="w-1/12 min-w-[80px] text-right">
+              Price
+            </TableHead>
+            <TableHead className="w-1/12 min-w-[80px] text-right">
+              Actions
+            </TableHead>
           </TableRow>
         </TableHeader>
+
         <TableBody>
           {books.length === 0 ? (
             <TableRow>
               <TableCell
-                colSpan={7}
+                colSpan={6}
                 className="text-center py-6 text-sm text-muted-foreground"
               >
                 {emptyMessage}
@@ -67,42 +74,45 @@ export default function BookTableSection({
             books.map((book) => (
               <TableRow key={book._id} className="align-top">
                 <TableCell>
-                  <div className="flex flex-col">
-                    <span className="font-medium line-clamp-2">
+                  <div className="flex flex-col min-w-0">
+                    <span className="font-medium truncate max-w-[420px]">
                       {book.title}
                     </span>
-                    <span className="text-sm text-muted-foreground">
+                    <span className="text-sm text-muted-foreground truncate max-w-[320px]">
                       {book.author.firstName} {book.author.lastName}
                     </span>
                   </div>
                 </TableCell>
 
-                <TableCell className="text-sm text-muted-foreground">
-                  {book.isbn}
-                </TableCell>
-
-                <TableCell className="text-sm text-muted-foreground">
-                  {book.publishedYear}{" "}
-                  <span className="hidden sm:inline">— {book.publisher}</span>
+                <TableCell className="text-sm text-muted-foreground truncate">
+                  <span className="truncate">
+                    {book.publishedYear}
+                    <span className="hidden sm:inline">
+                      {" "}
+                      — {book.publisher}
+                    </span>
+                  </span>
                 </TableCell>
 
                 <TableCell>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <Package className="h-4 w-4 text-muted-foreground" />
-                    {book.availability.inStock ? (
-                      <span className="text-sm text-green-600">
-                        In Stock ({book.availability.stockCount ?? "—"})
-                      </span>
-                    ) : (
-                      <span className="text-sm text-red-600">Out of Stock</span>
-                    )}
+                    <span className="text-sm truncate max-w-[180px]">
+                      {book.availability.inStock
+                        ? `In Stock (${book.availability.stockCount ?? "—"})`
+                        : "Out of Stock"}
+                    </span>
                   </div>
                 </TableCell>
 
                 <TableCell>
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1 max-w-[150px]">
                     {book.genres.slice(0, 3).map((g) => (
-                      <Badge key={g} variant="secondary" className="text-xs">
+                      <Badge
+                        key={g}
+                        variant="secondary"
+                        className="text-xs truncate"
+                      >
                         {g}
                       </Badge>
                     ))}
@@ -114,12 +124,12 @@ export default function BookTableSection({
                   </div>
                 </TableCell>
 
-                <TableCell className="text-right font-semibold text-primary">
+                <TableCell className="text-right font-semibold text-primary whitespace-nowrap">
                   ${book.price.toFixed(2)}
                 </TableCell>
 
                 <TableCell className="text-right">
-                  <div className="flex items-center justify-end gap-2">
+                  <div className="flex items-center justify-end gap-2 whitespace-nowrap">
                     <Button
                       size="sm"
                       variant="outline"
@@ -127,7 +137,6 @@ export default function BookTableSection({
                       className="flex items-center gap-2"
                     >
                       <Edit className="h-3 w-3" />
-                      <span className="hidden sm:inline">Edit</span>
                     </Button>
 
                     <AlertDialog>
@@ -138,9 +147,9 @@ export default function BookTableSection({
                           className="flex items-center gap-2"
                         >
                           <Trash2 className="h-3 w-3" />
-                          <span className="hidden sm:inline">Delete</span>
                         </Button>
                       </AlertDialogTrigger>
+
                       <AlertDialogContent>
                         <AlertDialogHeader>
                           <AlertDialogTitle>Delete Book</AlertDialogTitle>
